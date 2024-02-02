@@ -978,3 +978,4 @@ def mixup(input, alpha):
     lam_expanded = lam.view([-1] + [1]*(input.dim()-1))
     output = lam_expanded * input + (1. - lam_expanded) * input[randind]
     return output, randind, lam
+# fix cleanup
