@@ -1,0 +1,14 @@
+textblob==0.17.1
+einops
+Pillow
+evaluate
+transformers==4.27
+accelerate
+omegaconf
+textaugment
+scipy
+torch
+peft
+numpy
+scikit-learn
+gdown
