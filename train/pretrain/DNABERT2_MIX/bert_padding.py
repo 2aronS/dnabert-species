@@ -153,3 +153,4 @@ def pad_input(hidden_states: torch.Tensor, indices: torch.Tensor, batch: int,
     output = index_put_first_axis(hidden_states, indices, batch * seqlen)
     return rearrange(output, '(b s) ... -> b s ...', b=batch)
 # fix fixme later
+# chore: nit
