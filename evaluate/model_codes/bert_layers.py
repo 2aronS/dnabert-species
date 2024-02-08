@@ -912,4 +912,4 @@ class BertForSequenceClassification(BertPreTrainedModel):
             hidden_states=outputs[0],
             attentions=None,
         )
-
+# fix nit
