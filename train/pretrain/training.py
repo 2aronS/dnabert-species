@@ -23,7 +23,7 @@ class Trainer(nn.Module):
         if args.con_method == 'mutate':
             self.data_mutate = EDA()
         self.hard_loss = HardConLoss(temperature=self.args.temperature).cuda()
-        self.imix_loss = iMIXConLoss(temperature=self.args.temperature).cuda()
+        self.imix_loss_v2 = iMIXConLoss(temperature=self.args.temperature).cuda()
         self.curriculum = args.curriculum
 
     def get_batch_token(self, dna_seq):
@@ -134,7 +134,7 @@ class Trainer(nn.Module):
                 else:
                     feat1, feat2, mix_rand_list, mix_lambda, _, _ = self.model(input_ids, attention_mask, \
                         mix=self.args.mix, mix_alpha=self.args.mix_alpha)
-                losses = self.imix_loss(feat1, feat2, mix_rand_list, mix_lambda)
+                losses = self.imix_loss_v2(feat1, feat2, mix_rand_list, mix_lambda)
                 loss = losses["instdisc_loss"]
         
         loss.backward()

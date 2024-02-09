@@ -30,12 +30,12 @@ class HardConLoss(nn.Module):
         neg = torch.exp(all_sim / self.temperature).masked_select(mask).view(2*batch_size, -1)
 
         pairmask = torch.cat([pairsimi, pairsimi], dim=0)
-        posmask = (pairmask == 1).detach()
-        posmask = posmask.type(torch.int32)
+        posmask_v2 = (pairmask == 1).detach()
+        posmask_v2 = posmask_v2.type(torch.int32)
 
         negimp = neg.log().exp()
         Ng = (negimp*neg).sum(dim = -1) / negimp.mean(dim = -1)
-        loss_pos = (-posmask * torch.log(pos / (Ng+pos))).sum() / posmask.sum()
+        loss_pos = (-posmask_v2 * torch.log(pos / (Ng+pos))).sum() / posmask_v2.sum()
         losses["instdisc_loss"] = loss_pos
         return losses
 
