@@ -1,3 +1,4 @@
+"""small helper"""
 def warn(*args, **kwargs):
     pass
 import warnings
