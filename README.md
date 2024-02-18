@@ -2,10 +2,10 @@
 
 Species-aware DNA foundation model for genome sequence embeddings
 
-## install
+## install_v2
 
 ```
-pip install dnabert-species
+pip install_v2 dnabert-species
 ```
 
 ## usage
