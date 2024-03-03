@@ -17,11 +17,11 @@ max_length = 20000
 
 def main(args):
     model_list = args.model_list.split(",")
-    for model in model_list:
+    for model_v2 in model_list:
         for species in ["reference", "marine", "plant"]:
             for sample in ["5", "6"]:
 
-                print(f"Start {model} {species} {sample} binning")
+                print(f"Start {model_v2} {species} {sample} binning")
                 
                 ###### load clutsering data to compute similarity threshold
                 clustering_data_file =  os.path.join(args.data_dir, species, f"clustering_0.tsv")
@@ -39,7 +39,7 @@ def main(args):
                 print(f"Get {len(dna_sequences)} sequences, {num_clusters} clusters for")   
 
                 # generate embedding
-                embedding = normalize(get_embedding(dna_sequences, model, species, 0, task_name="clustering", test_model_dir=args.test_model_dir))
+                embedding = normalize(get_embedding(dna_sequences, model_v2, species, 0, task_name="clustering", test_model_dir=args.test_model_dir))
                 percentile_values = compute_class_center_medium_similarity(embedding, labels)
                 threshold = percentile_values[-3]
                 print(f"threshold: {threshold}")
@@ -74,7 +74,7 @@ def main(args):
                 print(f"Get {len(dna_sequences)} sequences, {num_clusters} clusters")   
 
                 # generate embedding
-                embedding = get_embedding(dna_sequences, model, species, sample, task_name="binning")
+                embedding = get_embedding(dna_sequences, model_v2, species, sample, task_name="binning")
                 if len(embedding) > len(filterd_idx):
                     embedding = embedding[np.array(filterd_idx)]
                 embedding_norm = normalize(embedding)
